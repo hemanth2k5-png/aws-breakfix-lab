@@ -2,7 +2,7 @@ resource "aws_vpc" "main" {
   cidr_block           = "10.0.0.0/16"
   enable_dns_hostnames = true
 
-  tags = { name = "breakfix-01-vpc" }
+  tags = { Name = "breakfix-01-vpc" }
 }
 
 resource "aws_subnet" "public" {
@@ -10,13 +10,13 @@ resource "aws_subnet" "public" {
   cidr_block              = "10.0.1.0/24"
   map_public_ip_on_launch = true
 
-  tags = { name = "breakfix-01-public" }
+  tags = { Name = "breakfix-01-public" }
 
 }
 
 resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.main.id
-  tags   = { name = "breakfix-01-igw" }
+  tags   = { Name = "breakfix-01-igw" }
 
 }
 
@@ -47,19 +47,19 @@ resource "aws_security_group" "instance" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = { name = "breakfix-01-sg" }
+  tags = { Name = "breakfix-01-sg" }
 }
 
-data "aws_ssm_parameter" "a12023" {
+data "aws_ssm_parameter" "al2023" {
   name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
 }
 
 resource "aws_instance" "test" {
-  ami                    = data.aws_ssm_parameter.a12023.value
+  ami                    = data.aws_ssm_parameter.al2023.value
   instance_type          = "t3.micro"
   subnet_id              = aws_subnet.public.id
   vpc_security_group_ids = [aws_security_group.instance.id]
-  tags                   = { name = "breakfix-01-ecr2" }
+  tags                   = { Name = "breakfix-01-ec2" }
   iam_instance_profile   = aws_iam_instance_profile.ssm.name
 }
 

@@ -18,7 +18,7 @@ Format: what happened -> why -> what I learned. These double as interview storie
 ## 4. Lowercase `name` tag key on AWS resources
 - **What happened:** The VPC, subnet, internet gateway, security group and instance were tagged with `name` instead of `Name`. In the console the Name column was blank for the instance.
 - **Why:** AWS tag keys are case-sensitive, and the console only uses the capital-N `Name` tag as the display name.
-- **Learned:** Read `terraform plan` output carefully, including tag keys. Terraform accepted the config because it was valid, just wrong. Still to fix in `main.tf`.
+- **Learned:** Read `terraform plan` output carefully, including tag keys. Terraform accepted the config because it was valid, just wrong. Fixed afterwards: all tags now use `Name`, and the `ecr2` and `a12023` typos were corrected too.
 
 ## 5. `https"//google.com` and the `>` prompt
 - **What happened:** A double quote instead of a colon left a string open, and the shell showed the `>` continuation prompt.
