@@ -1,0 +1,12 @@
+[Unit]
+Description=Heartbeat logger (learning exercise)
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/heartbeat.sh
+Restart=on-failure
+RestartSec=3
+User=sai
+
+[Install]
+WantedBy=multi-user.target

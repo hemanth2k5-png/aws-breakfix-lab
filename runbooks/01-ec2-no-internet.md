@@ -78,7 +78,7 @@ Then verify the symptom, not just the fix:
 
 ## Time to diagnose
 
-TODO: fill in from my own timer (fault injected -> root cause found).
+Not recorded for this scenario (I did not start a timer). From Scenario 2 onward, note the time the fault is applied and the time the root cause is found.
 
 Lessons for next time:
 - If SSH and SSM both die while the instance is "running" with passing checks, suspect networking before the OS.
